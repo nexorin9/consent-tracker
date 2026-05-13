@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知情同意书流转追踪系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>知情同意书流转追踪系统</h1>
+            <p>追踪纸质知情同意书流转节点，减少漏签风险</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card pending" data-filter="pending">
+                <div class="stat-icon">📋</div>
+                <div class="stat-number" id="count-pending">0</div>
+                <div class="stat-label">待签署</div>
+            </div>
+            <div class="stat-card received" data-filter="received">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number" id="count-received">0</div>
+                <div class="stat-label">护士已收</div>
+            </div>
+            <div class="stat-card signed" data-filter="signed">
+                <div class="stat-icon">✍️</div>
+                <div class="stat-number" id="count-signed">0</div>
+                <div class="stat-label">患者已签</div>
+            </div>
+            <div class="stat-card archived" data-filter="archived">
+                <div class="stat-icon">📁</div>
+                <div class="stat-number" id="count-archived">0</div>
+                <div class="stat-label">归档完成</div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button class="btn btn-primary" id="btn-new">新建同意书</button>
+            <button class="btn btn-secondary" onclick="window.location.href='/static/stats.html'">统计报表</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <div class="table-title">同意书列表</div>
+                <div class="filter-group">
+                    <input type="text" id="search-input" class="search-input" placeholder="搜索患者姓名..." onkeyup="handleSearch(event)">
+                    <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">全部</button>
+                    <button class="filter-btn" data-filter="pending" onclick="setFilter('pending')">待签署</button>
+                    <button class="filter-btn" data-filter="received" onclick="setFilter('received')">护士已收</button>
+                    <button class="filter-btn" data-filter="signed" onclick="setFilter('signed')">患者已签</button>
+                    <button class="filter-btn" data-filter="archived" onclick="setFilter('archived')">归档</button>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>记录ID</th>
+                        <th>患者姓名</th>
+                        <th>表单类型</th>
+                        <th>当前状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="records-body">
+                    <tr>
+                        <td colspan="5" class="loading">加载中...</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div id="pagination" class="pagination"></div>
+        </div>
+    </div>
+
+    <!-- New Consent Modal -->
+    <div class="modal" id="new-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">新建同意书</div>
+                <button class="modal-close" onclick="hideModals()">&times;</button>
+            </div>
+            <form id="new-form">
+                <div class="form-group">
+                    <label for="patient_name">患者姓名</label>
+                    <input type="text" id="patient_name" required placeholder="请输入患者姓名">
+                </div>
+                <div class="form-group">
+                    <label for="form_type">表单类型</label>
+                    <select id="form_type" required>
+                        <option value="SURGERY">手术知情</option>
+                        <option value="ANESTHESIA">麻醉知情</option>
+                        <option value="EXAMINATION">检查知情</option>
+                        <option value="BLOOD_TRANSFUSION">输血知情</option>
+                        <option value="OTHER">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="operator">操作人</label>
+                    <input type="text" id="operator" placeholder="请输入操作人姓名（可选）">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">创建</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
